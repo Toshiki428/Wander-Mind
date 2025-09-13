@@ -1,38 +1,94 @@
 .App {
+  display: flex;
+  flex-direction: column; /* 縦方向のフレックスボックスに */
+  min-height: 100vh;
+  /* グラデーション背景 */
+  background: linear-gradient(45deg, #fbc2eb 0%, #a6c1ee 100%);
+}
+
+/* メインコンテンツのエリア */
+.App-content {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* トップページのコンテンツコンテナ */
+.TopPage-container {
+  width: 80%;
+  max-width: 800px;
+  padding: 2rem 3rem;
+  background-color: rgba(255, 255, 255, 0.85);
+  border-radius: 15px;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+/* 説明文 */
+.TopPage-description {
+  font-size: 1.1rem;
+  color: #444;
+  line-height: 1.7;
+  margin-bottom: 2rem;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* --- How to Use Section --- */
+.HowToUse-section {
+  margin-top: 3rem;
+  margin-bottom: 2.5rem;
+  text-align: left;
+}
+
+.HowToUse-title {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 1.5rem;
+}
+
+.HowToUse-steps {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  justify-content: space-around;
+  gap: 1rem;
+}
+
+.HowToUse-step {
+  flex: 1;
+}
+
+.HowToUse-step h3 {
+  font-size: 1.2rem;
+  color: #ff7e5f;
+  margin-bottom: 0.5rem;
+}
+
+.HowToUse-step p {
+  font-size: 0.95rem;
+  color: #555;
+  line-height: 1.5;
+}
+/* --- End How to Use Section --- */
+
+/* 開始ボタン */
+.TopPage-button {
+  background-color: #ff7e5f;
   color: white;
+  font-size: 1.3rem;
+  font-weight: bold;
+  padding: 15px 30px;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: transform 0.2s ease-in-out, background-color 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
 }
 
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.TopPage-button:hover {
+  background-color: #feb47b;
+  transform: scale(1.05);
 }
