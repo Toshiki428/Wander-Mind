@@ -8,13 +8,32 @@ function BrainstormPage() {
 
   const [selectedSituation, setSelectedSituation] = useState('');
   const [selectedTechnology, setSelectedTechnology] = useState('');
+  const [timeLeft, setTimeLeft] = useState(180);
 
   useEffect(() => {
+    // キーワード生成
     const randomSituation = situations[Math.floor(Math.random() * situations.length)];
     const randomTechnology = technologies[Math.floor(Math.random() * technologies.length)];
     setSelectedSituation(randomSituation);
     setSelectedTechnology(randomTechnology);
   }, []);
+
+  useEffect(() => {
+    // タイマー処理
+    if (timeLeft <= 0) return;
+
+    const timerId = setInterval(() => {
+      setTimeLeft(timeLeft - 1);
+    }, 1000);
+
+    return () => clearInterval(timerId);
+  }, [timeLeft]);
+
+  const formatTime = (seconds) => {
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = seconds % 60;
+    return `${minutes.toString().padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`;
+  };
 
   return (
     <div className="BrainstormPage-container">
@@ -48,9 +67,9 @@ function BrainstormPage() {
 
       {/* 3. タイマー */}
       <div className="Brainstorm-section">
-        <h2 className="Brainstorm-title">3. 思考の旅 (3:00)</h2>
+        <h2 className="Brainstorm-title">3. 思考の旅 ({formatTime(timeLeft)})</h2>
         <div className="Timer-display">
-          <p>タイマー実装エリア</p>
+          <div className="Timer-bar" style={{ width: `${(timeLeft / 180) * 100}%` }}></div>
         </div>
       </div>
 
@@ -58,7 +77,7 @@ function BrainstormPage() {
       <div className="Brainstorm-section">
         <h2 className="Brainstorm-title">4. アイデアを書き出す</h2>
         <textarea
-          className="Idea-textarea"
+          className={`Idea-textarea ${timeLeft <= 0 ? 'time-up' : ''}`}
           placeholder="キーワードをヒントに、最高のアイデアを一つだけ書き出そう"
           value={idea}
           onChange={(e) => setIdea(e.target.value)}
