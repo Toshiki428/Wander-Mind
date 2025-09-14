@@ -1,13 +1,20 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { situations, technologies } from '../keywords';
 import './BrainstormPage.css';
 
 function BrainstormPage() {
   const [theme, setTheme] = useState('');
   const [idea, setIdea] = useState('');
 
-  // 仮のキーワード
-  const situation = 'こんな使い方する？';
-  const noun = '自動運転技術';
+  const [selectedSituation, setSelectedSituation] = useState('');
+  const [selectedTechnology, setSelectedTechnology] = useState('');
+
+  useEffect(() => {
+    const randomSituation = situations[Math.floor(Math.random() * situations.length)];
+    const randomTechnology = technologies[Math.floor(Math.random() * technologies.length)];
+    setSelectedSituation(randomSituation);
+    setSelectedTechnology(randomTechnology);
+  }, []);
 
   return (
     <div className="BrainstormPage-container">
@@ -29,12 +36,12 @@ function BrainstormPage() {
         <div className="Keywords-display">
           <div className="Keyword-wrapper">
             <span className="Keyword-label">状況・問いかけ</span>
-            <div className="Keyword-box">{situation}</div>
+            <div className="Keyword-box">{selectedSituation}</div>
           </div>
           <span className="Keyword-divider">×</span>
           <div className="Keyword-wrapper">
             <span className="Keyword-label">モノ・技術</span>
-            <div className="Keyword-box">{noun}</div>
+            <div className="Keyword-box">{selectedTechnology}</div>
           </div>
         </div>
       </div>
