@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { situations, technologies } from '../keywords';
 import './BrainstormPage.css';
 
@@ -9,6 +10,7 @@ function BrainstormPage() {
   const [selectedSituation, setSelectedSituation] = useState('');
   const [selectedTechnology, setSelectedTechnology] = useState('');
   const [timeLeft, setTimeLeft] = useState(180);
+  const navigate = useNavigate();
 
   useEffect(() => {
     // キーワード生成
@@ -33,6 +35,15 @@ function BrainstormPage() {
     const minutes = Math.floor(seconds / 60);
     const remainingSeconds = seconds % 60;
     return `${minutes.toString().padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`;
+  };
+
+  const handleSubmit = () => {
+    if (!theme || !idea) {
+      alert('「解決したい課題」と「アイデア」の両方を入力してください。');
+      return;
+    }
+    // 後ほどデータの保存処理を追加
+    navigate('/result');
   };
 
   return (
@@ -82,7 +93,9 @@ function BrainstormPage() {
           value={idea}
           onChange={(e) => setIdea(e.target.value)}
         />
-        <button className="Submit-button">アイデアを投稿する</button>
+        <button className="Submit-button" onClick={handleSubmit}>
+          アイデアを投稿する
+        </button>
       </div>
     </div>
   );
