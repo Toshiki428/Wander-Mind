@@ -6,6 +6,7 @@ import './BrainstormPage.css';
 function BrainstormPage() {
   const [theme, setTheme] = useState('');
   const [idea, setIdea] = useState('');
+  const [isStarted, setIsStarted] = useState(false);
 
   const [selectedSituation, setSelectedSituation] = useState('');
   const [selectedTechnology, setSelectedTechnology] = useState('');
@@ -13,23 +14,15 @@ function BrainstormPage() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    // キーワード生成
-    const randomSituation = situations[Math.floor(Math.random() * situations.length)];
-    const randomTechnology = technologies[Math.floor(Math.random() * technologies.length)];
-    setSelectedSituation(randomSituation);
-    setSelectedTechnology(randomTechnology);
-  }, []);
-
-  useEffect(() => {
-    // タイマー処理
-    if (timeLeft <= 0) return;
+    // ブレストの開始から、タイマーが0になるまで処理
+    if (!isStarted || timeLeft <= 0) return;
 
     const timerId = setInterval(() => {
       setTimeLeft(timeLeft - 1);
     }, 1000);
 
     return () => clearInterval(timerId);
-  }, [timeLeft]);
+  }, [timeLeft, isStarted]);
 
   const formatTime = (seconds) => {
     const minutes = Math.floor(seconds / 60);
@@ -37,9 +30,24 @@ function BrainstormPage() {
     return `${minutes.toString().padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`;
   };
 
+  const handleStart = () => {
+    if (!theme.trim()) {
+      alert('解決したい課題を入力してください。');
+      return;
+    }
+    // キーワード生成
+    const randomSituation = situations[Math.floor(Math.random() * situations.length)];
+    const randomTechnology = technologies[Math.floor(Math.random() * technologies.length)];
+    setSelectedSituation(randomSituation);
+    setSelectedTechnology(randomTechnology);
+
+    // ブレスト開始
+    setIsStarted(true);
+  };
+
   const handleSubmit = () => {
-    if (!theme || !idea) {
-      alert('「解決したい課題」と「アイデア」の両方を入力してください。');
+    if (!idea) {
+      alert('アイデアを入力してください。');
       return;
     }
     // 後ほどデータの保存処理を追加
@@ -51,52 +59,64 @@ function BrainstormPage() {
       {/* 1. 課題入力 */}
       <div className="Brainstorm-section">
         <h2 className="Brainstorm-title">1. 解決したい課題を入力</h2>
-        <input
-          type="text"
-          className="Brainstorm-input"
-          placeholder="例：朝起きるのが楽になる方法"
-          value={theme}
-          onChange={(e) => setTheme(e.target.value)}
-        />
-      </div>
-
-      {/* 2. お題表示 */}
-      <div className="Brainstorm-section">
-        <h2 className="Brainstorm-title">2. 発想のヒント</h2>
-        <div className="Keywords-display">
-          <div className="Keyword-wrapper">
-            <span className="Keyword-label">状況・問いかけ</span>
-            <div className="Keyword-box">{selectedSituation}</div>
-          </div>
-          <span className="Keyword-divider">×</span>
-          <div className="Keyword-wrapper">
-            <span className="Keyword-label">モノ・技術</span>
-            <div className="Keyword-box">{selectedTechnology}</div>
-          </div>
+        <div className="Theme-input-wrapper">
+          <input
+            type="text"
+            className="Brainstorm-input"
+            placeholder="例：朝起きるのが楽になる方法"
+            value={theme}
+            onChange={(e) => setTheme(e.target.value)}
+            disabled={isStarted}
+          />
+          {!isStarted && (
+            <button className="Button Button-start" onClick={handleStart}>
+              ブレスト開始
+            </button>
+          )}
         </div>
       </div>
 
-      {/* 3. タイマー */}
-      <div className="Brainstorm-section">
-        <h2 className="Brainstorm-title">3. 思考の旅 ({formatTime(timeLeft)})</h2>
-        <div className="Timer-display">
-          <div className="Timer-bar" style={{ width: `${(timeLeft / 180) * 100}%` }}></div>
-        </div>
-      </div>
+      {isStarted && (
+        <>
+          {/* 2. お題表示 */}
+          <div className="Brainstorm-section">
+            <h2 className="Brainstorm-title">2. 発想のヒント</h2>
+            <div className="Keywords-display">
+              <div className="Keyword-wrapper">
+                <span className="Keyword-label">状況・問いかけ</span>
+                <div className="Keyword-box">{selectedSituation}</div>
+              </div>
+              <span className="Keyword-divider">×</span>
+              <div className="Keyword-wrapper">
+                <span className="Keyword-label">モノ・技術</span>
+                <div className="Keyword-box">{selectedTechnology}</div>
+              </div>
+            </div>
+          </div>
 
-      {/* 4. アイデア投稿 */}
-      <div className="Brainstorm-section">
-        <h2 className="Brainstorm-title">4. アイデアを書き出す</h2>
-        <textarea
-          className={`Idea-textarea ${timeLeft <= 0 ? 'time-up' : ''}`}
-          placeholder="キーワードをヒントに、最高のアイデアを一つだけ書き出そう"
-          value={idea}
-          onChange={(e) => setIdea(e.target.value)}
-        />
-        <button className="Submit-button" onClick={handleSubmit}>
-          アイデアを投稿する
-        </button>
-      </div>
+          {/* 3. タイマー */}
+          <div className="Brainstorm-section">
+            <h2 className="Brainstorm-title">3. 思考の旅 ({formatTime(timeLeft)})</h2>
+            <div className="Timer-display">
+              <div className="Timer-bar" style={{ width: `${(timeLeft / 180) * 100}%` }}></div>
+            </div>
+          </div>
+
+          {/* 4. アイデア投稿 */}
+          <div className="Brainstorm-section">
+            <h2 className="Brainstorm-title">4. アイデアを書き出す</h2>
+            <textarea
+              className={`Idea-textarea ${timeLeft <= 0 ? 'time-up' : ''}`}
+              placeholder="キーワードをヒントに、最高のアイデアを一つだけ書き出そう"
+              value={idea}
+              onChange={(e) => setIdea(e.target.value)}
+            />
+            <button className="Button Button-submit" onClick={handleSubmit}>
+              アイデアを投稿する
+            </button>
+          </div>
+        </>
+      )}
     </div>
   );
 }

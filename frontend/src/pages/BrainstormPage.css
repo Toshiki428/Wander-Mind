@@ -23,6 +23,12 @@
   text-align: left;
 }
 
+.Theme-input-wrapper {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
 .Brainstorm-input,
 .Idea-textarea {
   width: 100%;
@@ -31,6 +37,12 @@
   border: 1px solid #ccc;
   font-size: 1rem;
   box-sizing: border-box; /* paddingを含めてwidth 100%にする */
+}
+
+.Brainstorm-input[disabled] {
+  background-color: #f2f2f2;
+  color: #888;
+  cursor: not-allowed;
 }
 
 .Idea-textarea {
@@ -98,23 +110,33 @@
   transition: width 0.5s ease-in-out;
 }
 
-.Submit-button {
+.Button {
   background-color: #ff7e5f;
   color: white;
-  font-size: 1.1rem;
   font-weight: bold;
-  padding: 12px 25px;
   border: none;
-  border-radius: 50px;
   cursor: pointer;
   transition: background-color 0.3s ease;
+}
+
+.Button:hover {
+  background-color: #feb47b;
+}
+
+.Button-start {
+  font-size: 1rem;
+  padding: 10px 20px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.Button-submit {
+  font-size: 1.1rem;
+  padding: 12px 25px;
+  border-radius: 50px;
   display: block;
   margin: 1rem auto 0;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-}
-
-.Submit-button:hover {
-  background-color: #feb47b;
 }
 
 .Idea-textarea.time-up {
