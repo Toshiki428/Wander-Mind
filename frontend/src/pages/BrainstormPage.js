@@ -2,11 +2,14 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { situations, technologies } from '../keywords';
 import './BrainstormPage.css';
+import { db } from '../firebase';
+import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 
 function BrainstormPage() {
   const [theme, setTheme] = useState('');
   const [idea, setIdea] = useState('');
   const [isStarted, setIsStarted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const [selectedSituation, setSelectedSituation] = useState('');
   const [selectedTechnology, setSelectedTechnology] = useState('');
@@ -45,13 +48,28 @@ function BrainstormPage() {
     setIsStarted(true);
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     if (!idea) {
       alert('アイデアを入力してください。');
       return;
     }
-    // 後ほどデータの保存処理を追加
-    navigate('/result');
+    setIsSubmitting(true);
+
+    try {
+      const newIdea = {
+        theme: theme,
+        idea: idea,
+        keywords: [selectedSituation, selectedTechnology],
+        createdAt: serverTimestamp(),
+      };
+      await addDoc(collection(db, "ideas"), newIdea);
+      navigate('/result');
+    } catch (e) {
+      console.error("Error adding document: ", e);
+      alert("エラーが発生しました。投稿に失敗しました。");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -111,8 +129,12 @@ function BrainstormPage() {
               value={idea}
               onChange={(e) => setIdea(e.target.value)}
             />
-            <button className="Button Button-submit" onClick={handleSubmit}>
-              アイデアを投稿する
+            <button
+              className="Button Button-submit"
+              onClick={handleSubmit}
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? '投稿中...' : 'アイデアを投稿する'}
             </button>
           </div>
         </>
